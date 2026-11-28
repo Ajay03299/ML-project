@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Madrid Traffic Flow Forecasting — ML Project Showcase</title>
+  <title>Madrid Traffic Flow Forecasting — ML Project Platform</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -13,17 +13,18 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">
-        <span class="brand-dot"></span>
+        <span class="brand-dot" id="status-dot"></span>
         <div>
           <div class="brand-title">Madrid Traffic Forecasting</div>
-          <div class="brand-sub">ML Course Project · Topic 4 · 60-Min Horizon</div>
+          <div class="brand-sub" id="status-sub">ML Course Project · 60-Min Horizon</div>
         </div>
       </div>
       <nav class="nav" id="main-nav">
         <button class="nav-btn active" data-tab="overview">Overview</button>
+        <button class="nav-btn" data-tab="explorer">Live Forecast</button>
+        <button class="nav-btn" data-tab="whatif">What-If &amp; Batch</button>
         <button class="nav-btn" data-tab="leaderboard">Models &amp; Tuning</button>
-        <button class="nav-btn" data-tab="explorer">Sensor Explorer</button>
-        <button class="nav-btn" data-tab="ablation">Feature Ablation</button>
+        <button class="nav-btn" data-tab="ablation">Ablation</button>
         <button class="nav-btn" data-tab="pca-efficiency">PCA &amp; Efficiency</button>
         <button class="nav-btn" data-tab="gallery">Figures</button>
       </nav>
@@ -34,11 +35,14 @@
     <!-- TAB 1: OVERVIEW -->
     <section id="tab-overview" class="tab-panel active">
       <div class="hero">
-        <div class="hero-tag">Madrid Traffic Dataset · 60 Sensors · 12,432 Hourly Steps</div>
+        <div class="hero-row">
+          <div class="hero-tag">Madrid Traffic Dataset · 60 Sensors · 12,432 Hourly Steps</div>
+          <div class="mode-pill" id="live-mode-pill">Checking ML backend…</div>
+        </div>
         <h1>Multi-Sensor Urban Traffic Flow Forecasting</h1>
         <p class="hero-lead">
-          Forecasting road-sensor traffic intensity 60 minutes ahead using strictly leakage-safe historical
-          features, comparing 5 baselines against Decision Tree, Random Forest, PCA pipelines, and 5 gradient boosting families.
+          End-to-end 60-minute ahead road traffic forecasting platform integrated directly with our leakage-safe
+          ML pipeline—supporting live multi-model inference, What-If traffic scenario simulation, batch CSV prediction, and full benchmark diagnostics.
         </p>
       </div>
 
@@ -57,7 +61,7 @@
             </div>
             <div class="team-row">
               <div class="team-name">Pragun</div>
-              <div class="team-role">Random Forest (tuning + compact 100-tree UI model), PCA analysis &amp; pipelines (PCA_Ridge, PCA_RF), Analysis A feature ablation</div>
+              <div class="team-role">Random Forest (tuning + compact 100-tree UI model), PCA analysis &amp; pipelines (PCA_Ridge, PCA_RF), Analysis A feature ablation &amp; Web GUI</div>
             </div>
             <div class="team-row">
               <div class="team-name">Bhavesh</div>
@@ -72,15 +76,15 @@
 
         <div class="card">
           <div class="card-head">
-            <h2>Dataset &amp; Safeguards</h2>
+            <h2>Pipeline &amp; Safeguards</h2>
             <span class="pill">46/46 Tests Passing</span>
           </div>
           <ul class="clean-list">
             <li><strong>Dataset:</strong> Madrid Traffic Dataset (MTD, Mendeley V4), June 2022 – Oct 2023 (517 days, 60 sensors, veh/h).</li>
             <li><strong>Temporal Split:</strong> Strict 70 / 15 / 15 chronological train / validation / test split with embargo; no random shuffling.</li>
-            <li><strong>Zero Leakage:</strong> All lags, rolling stats, neighbor correlations, and sensor statistics fit on training history only.</li>
+            <li><strong>Provenance Verified:</strong> Every live model loaded by the UI passes SHA-256 manifest verification (<code>models/meta.json</code>).</li>
             <li><strong>32 Features:</strong> 7 short-term lags, 2 seasonal anchors (yesterday / last week), 4 rolling stats, 4 calendar, 3 weather, 2 spatial neighbors, 2 sensor stats, 5 road attributes, plus slot/weekend/sensor ID.</li>
-            <li><strong>Metrics:</strong> MAE (primary), RMSE, R², and WAPE (plain MAPE avoided due to near-zero night-time flows).</li>
+            <li><strong>Interactive Capabilities:</strong> Live multi-model 24h forecast with uncertainty band, What-If scenario simulator, and batch CSV scoring.</li>
           </ul>
         </div>
       </div>
@@ -88,13 +92,178 @@
       <div class="card">
         <div class="card-head">
           <h2>All 14 Benchmarked Models (Test MAE, veh/h)</h2>
-          <button class="link-btn" data-jump="leaderboard">Open Full Leaderboard →</button>
+          <div class="action-links">
+            <button class="link-btn" data-jump="explorer">Try Live Forecast →</button>
+            <button class="link-btn" data-jump="leaderboard">Full Leaderboard →</button>
+          </div>
         </div>
         <div id="overview-chart" class="chart-box"></div>
       </div>
     </section>
 
-    <!-- TAB 2: MODELS & TUNING -->
+    <!-- TAB 2: LIVE FORECAST & COMPARE -->
+    <section id="tab-explorer" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Live Multi-Model Forecast &amp; Sensor Explorer</h2>
+          <p class="muted" id="explorer-subtitle">Run real-time 60-minute ahead predictions from trained ML models on held-out Madrid test data.</p>
+        </div>
+        <button class="btn-secondary" id="btn-export-day" style="display:none;">Download Day CSV</button>
+      </div>
+
+      <div class="card" id="model-picker-card" style="display:none;">
+        <div class="card-head" style="margin-bottom:10px;">
+          <h3>Active Trained ML Models</h3>
+          <span class="pill" id="live-provenance-pill">SHA-256 Verified</span>
+        </div>
+        <div class="chip-bar" id="live-model-chips"></div>
+      </div>
+
+      <div class="grid-explorer">
+        <div class="card">
+          <div class="card-head">
+            <h3>Madrid Sensor Map (60 Active)</h3>
+            <span class="pill" id="map-selected-pill">Click a sensor</span>
+          </div>
+          <div id="sensor-map" class="map-box"></div>
+          <div class="map-legend">
+            <span><i class="dot dot-motorway"></i>Motorway / Trunk</span>
+            <span><i class="dot dot-primary"></i>Primary</span>
+            <span><i class="dot dot-secondary"></i>Secondary</span>
+            <span><i class="dot dot-other"></i>Tertiary / Residential</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="controls-row">
+            <label>
+              <span>Sensor ID</span>
+              <select id="sensor-select"></select>
+            </label>
+            <label>
+              <span>Held-Out Test Date</span>
+              <select id="date-select"></select>
+            </label>
+            <label>
+              <span>Target Hour (t + 60m)</span>
+              <select id="hour-select"></select>
+            </label>
+          </div>
+
+          <div class="sensor-badges" id="sensor-meta-badges"></div>
+          <div class="forecast-grid" id="forecast-cards"></div>
+          <div class="micro-label" style="margin-top:16px;" id="series-chart-title">24-Hour Rolling Forecast Comparison (with Ensemble Uncertainty Band)</div>
+          <div id="series-chart" class="chart-box"></div>
+          <div class="chart-legend" id="series-legend"></div>
+        </div>
+      </div>
+
+      <div class="grid-2" id="live-day-extras" style="display:none;">
+        <div class="card">
+          <div class="card-head">
+            <h3>Selected Day Model Metrics</h3>
+            <span class="pill" id="day-metrics-pill">24h Rolling</span>
+          </div>
+          <div class="table-wrap" id="day-metrics-wrap"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>32-Feature Pipeline Vector (Selected Hour)</h3>
+            <span class="pill">Exact Model Input</span>
+          </div>
+          <div class="table-wrap feature-scroll" id="feature-inspector-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: WHAT-IF SIMULATOR & BATCH CSV -->
+    <section id="tab-whatif" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>What-If Traffic Simulator &amp; Batch CSV Predictor</h2>
+          <p class="muted">Perturb real sensor features to test live model sensitivity, or upload a CSV to run batch inference.</p>
+        </div>
+      </div>
+
+      <div class="offline-banner" id="whatif-offline-banner" style="display:none;">
+        <strong>Live ML Backend Not Connected:</strong> Launch the local web app from the project root and open it in your browser to run live What-If simulations and Batch CSV predictions.
+      </div>
+
+      <div class="card" id="whatif-card">
+        <div class="card-head">
+          <h3>Interactive What-If Scenario Simulator</h3>
+          <button class="btn-secondary" id="btn-reset-whatif">Reset Scenario</button>
+        </div>
+        <div class="controls-row">
+          <label>
+            <span>Base Sensor</span>
+            <select id="wi-sensor"></select>
+          </label>
+          <label>
+            <span>Base Date</span>
+            <select id="wi-date"></select>
+          </label>
+          <label>
+            <span>Base Hour</span>
+            <select id="wi-hour"></select>
+          </label>
+        </div>
+
+        <div class="slider-grid">
+          <div class="slider-item">
+            <div class="slider-head"><span>Recent Flow Surge / Drop (<code>flow_lag*</code>)</span><strong id="val-flow-scale">0%</strong></div>
+            <input type="range" id="sl-flow-scale" min="-50" max="80" step="5" value="0" />
+          </div>
+          <div class="slider-item">
+            <div class="slider-head"><span>Seasonal Anchor Shift (<code>yesterday / lastweek</code>)</span><strong id="val-seasonal-scale">0%</strong></div>
+            <input type="range" id="sl-seasonal-scale" min="-40" max="40" step="5" value="0" />
+          </div>
+          <div class="slider-item">
+            <div class="slider-head"><span>Neighbor Corridor Flow (<code>nbr_*</code>)</span><strong id="val-nbr-scale">0%</strong></div>
+            <input type="range" id="sl-nbr-scale" min="-50" max="50" step="5" value="0" />
+          </div>
+          <div class="slider-item">
+            <div class="slider-head"><span>Override Target Hour (Diurnal Phase)</span><strong id="val-hour-ov">Base</strong></div>
+            <input type="range" id="sl-hour-ov" min="-1" max="23" step="1" value="-1" />
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <label class="check-label"><input type="checkbox" id="chk-weekend" /> Force Weekend Regime (<code>is_weekend=1</code>)</label>
+          <label class="check-label"><input type="checkbox" id="chk-holiday" /> Force Holiday Regime (<code>is_holiday=1</code>)</label>
+          <button class="btn-primary" id="btn-run-whatif">Run Live Simulation</button>
+        </div>
+
+        <div id="whatif-results" style="margin-top:18px;"></div>
+      </div>
+
+      <div class="card" id="batch-card">
+        <div class="card-head">
+          <h3>Batch CSV Prediction &amp; Accuracy Audit</h3>
+          <a class="btn-secondary" id="btn-sample-csv" href="/api/sample_csv?n=15" download="madrid_sample_features.csv">Download Sample CSV (15 rows)</a>
+        </div>
+        <p class="muted" style="margin-bottom:12px;">
+          Upload any CSV with the 32 pipeline feature columns (include an optional <code>actual</code> column to compute live batch MAE, RMSE, and R²).
+        </p>
+        <div class="batch-controls">
+          <label>
+            <span>Trained ML Model</span>
+            <select id="batch-model"></select>
+          </label>
+          <label>
+            <span>Upload Feature CSV</span>
+            <input type="file" id="batch-file" accept=".csv,text/csv" />
+          </label>
+          <button class="btn-primary" id="btn-run-batch" style="align-self:end;">Run Batch Prediction</button>
+          <button class="btn-secondary" id="btn-download-batch" style="align-self:end;display:none;">Download Results CSV</button>
+        </div>
+        <div id="batch-summary" class="kpi-grid" style="margin-top:14px;display:none;"></div>
+        <div class="table-wrap" id="batch-table-wrap" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MODELS & TUNING -->
     <section id="tab-leaderboard" class="tab-panel">
       <div class="section-head">
         <div>
@@ -145,54 +314,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: LIVE SENSOR EXPLORER -->
-    <section id="tab-explorer" class="tab-panel">
-      <div class="section-head">
-        <div>
-          <h2>Interactive Madrid Sensor Explorer</h2>
-          <p class="muted">Inspect real 24-hour traffic history and 60-minute ahead baseline forecasts across all 60 Madrid sensors.</p>
-        </div>
-      </div>
-
-      <div class="grid-explorer">
-        <div class="card">
-          <div class="card-head">
-            <h3>Madrid Sensor Map (60 Active)</h3>
-            <span class="pill" id="map-selected-pill">Click a sensor</span>
-          </div>
-          <div id="sensor-map" class="map-box"></div>
-          <div class="map-legend">
-            <span><i class="dot dot-motorway"></i>Motorway / Trunk</span>
-            <span><i class="dot dot-primary"></i>Primary</span>
-            <span><i class="dot dot-secondary"></i>Secondary</span>
-            <span><i class="dot dot-other"></i>Tertiary / Residential</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="controls-row">
-            <label>
-              <span>Sensor ID</span>
-              <select id="sensor-select"></select>
-            </label>
-            <label>
-              <span>Test Date</span>
-              <select id="date-select"></select>
-            </label>
-            <label>
-              <span>Origin Hour</span>
-              <select id="hour-select"></select>
-            </label>
-          </div>
-
-          <div class="sensor-badges" id="sensor-meta-badges"></div>
-          <div id="series-chart" class="chart-box" style="margin-top:14px;"></div>
-          <div class="forecast-grid" id="forecast-cards"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: FEATURE ABLATION -->
+    <!-- TAB 5: FEATURE ABLATION -->
     <section id="tab-ablation" class="tab-panel">
       <div class="section-head">
         <div>
@@ -232,7 +354,7 @@
       </div>
     </section>
 
-    <!-- TAB 5: PCA & EFFICIENCY -->
+    <!-- TAB 6: PCA & EFFICIENCY -->
     <section id="tab-pca-efficiency" class="tab-panel">
       <div class="section-head">
         <div>
@@ -256,10 +378,10 @@
         <div class="card">
           <div class="card-head">
             <h3>Compact Random Forest Trade-off</h3>
-            <span class="pill">~10× Smaller Model</span>
+            <span class="pill">12.3× Smaller Model</span>
           </div>
           <p class="muted" style="margin-bottom:12px;">
-            Switching from <code>200 trees, min_samples_leaf=1</code> (~3.4 GB) to <code>100 trees, min_samples_leaf=5</code> trades only 0.39 veh/h val MAE (40.03 vs. 39.64) for a ~10× smaller UI-ready model and 2.4× faster training.
+            Switching from <code>200 trees, min_samples_leaf=1</code> (3.35 GB) to <code>100 trees, min_samples_leaf=5</code> (279.3 MB) trades only 0.55 veh/h test MAE (41.86 vs. 41.31) for a 12.3× smaller UI-ready model and 2.3× faster training.
           </p>
           <div class="grid-2-tight">
             <img src="./assets/figures/pragun_rf_trees.png" alt="RF trees" class="clickable-img" data-title="Random Forest Trees vs. Validation MAE" />
@@ -280,7 +402,7 @@
       </div>
     </section>
 
-    <!-- TAB 6: FIGURES GALLERY -->
+    <!-- TAB 7: FIGURES GALLERY -->
     <section id="tab-gallery" class="tab-panel">
       <div class="section-head">
         <div>
@@ -303,7 +425,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <span>Madrid Traffic Flow Forecasting · Ajay, Pragun, Bhavesh, Anirudh</span>
-      <span>Standalone read-only showcase · underlying <code>ML-project/</code> untouched</span>
+      <span>Integrated with <code>src/</code> &amp; <code>models/*.joblib</code> · Zero modifications to core ML pipeline</span>
     </div>
   </footer>
 
