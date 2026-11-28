@@ -1,0 +1,18 @@
+{
+  "archive": "Bhavesh_Final_Report_LaTeX.zip",
+  "archive_sha256": "875b96b97b8bc0e19dbe0cd4183682ef1bae650ee56942f0a5b624121bdac9fe",
+  "entries": [
+    "assets/analysis_c_cost_vs_error.png",
+    "assets/analysis_c_scaling.png",
+    "assets/ui_benchmark.jpg",
+    "assets/ui_comparison.jpg",
+    "assets/ui_forecast.jpg",
+    "bhavesh_final_report.tex",
+    "bhavesh_sections.tex",
+    "plot_report_assets.py",
+    "README.txt"
+  ],
+  "compiled_from_extracted_archive": true,
+  "compiler": "Tectonic",
+  "compiled_pdf_sha256": "ce1d0b927cf8ead6648eef00c7056a49547fbe3326dabc764d2e7cf736774a06"
+}

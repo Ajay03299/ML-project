@@ -1,0 +1,15 @@
+{
+  "processor": {
+    "Name": "Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz",
+    "NumberOfCores": 4,
+    "NumberOfLogicalProcessors": 8
+  },
+  "thread_budget": 2,
+  "recorded_on": "2026-11-26",
+  "os": {
+    "Caption": "Microsoft Windows 11 Home Single Language",
+    "Version": "10.0.26200",
+    "TotalVisibleMemorySize": 12319096
+  },
+  "frequency_controlled": false
+}

@@ -1,0 +1,43 @@
+{
+  "reason": "Original process ended after 12 completed models; continue remaining frozen fits",
+  "run_id": "9adb1c2116ffbf69ac1e3fbc35f1e454b4d7d2d0df8ad5eff001396ccc98ff51",
+  "reused_models": [
+    "Persistence",
+    "SeasonalNaive_day",
+    "SeasonalNaive_week",
+    "HistoricalAverage",
+    "Ridge",
+    "AdaBoost",
+    "GradientBoosting",
+    "HistGradientBoosting",
+    "DecisionTree",
+    "RandomForest",
+    "PCA_Ridge",
+    "PCA_RandomForest"
+  ],
+  "remaining_models": [
+    "XGBoost",
+    "LightGBM"
+  ],
+  "checks": [
+    "parameter file hashes",
+    "model hashes",
+    "saved estimator parameters",
+    "benchmark row provenance"
+  ],
+  "old_model_hashes": {
+    "Persistence": "913c816512c9735b80c0dafec011065040a99cc039ceb586e2c58201ad613bad",
+    "SeasonalNaive_day": "2818ef3e51f9cce6a2368daf800e6a342733d64a8ad585b829dd50e09f9f5e21",
+    "SeasonalNaive_week": "b032a015212f15ee9ec982fc06c6d3431d6ec6565c90cc8733137c57261b8356",
+    "HistoricalAverage": "f4bd0ffc638f52623ef1ea0d3faaf9af2f21a8f13425d649b972739cfb56cae3",
+    "Ridge": "b3e5416cc511fb730048d46f33a30347ce76048243e79d02427582582c46644c",
+    "AdaBoost": "ce1153f5eb58e27e53c412b5b700871908e83a6363f5a9f6c62231d85ce129ec",
+    "GradientBoosting": "e161675d9d2cc6ec7ef84d11956409e3ef62e2809ac124fb4e2c2b7859f95b53",
+    "HistGradientBoosting": "6481022da367ea50c02f2f92e2dc432ae75d6d5e36c81c29a8f92120e07e5c5d",
+    "DecisionTree": "0b505b8880892b4720b68ea6070013908fe4bf0b9c6f6f27ed50f6908ff405dc",
+    "RandomForest": "aff294490d75d7eae3b3b27fb670f6905f38303f6002a9182262c684981bd83b",
+    "PCA_Ridge": "f05abfa802fd7bf2a0f77e2551afab5913e22eb3676148979583a853bddbd6a0",
+    "PCA_RandomForest": "44f44c4b06c0a27ebc7a6c0133889851ecd32c1ad2fa026174e8bc8dd9fe6984"
+  },
+  "entry_point": "experiments.bhavesh_final_benchmark.main; no --models filter"
+}

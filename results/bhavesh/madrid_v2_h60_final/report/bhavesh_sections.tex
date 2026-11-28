@@ -1,0 +1,201 @@
+\section{Evaluation Setup and Model Freeze}
+These sections describe my contribution to the Madrid traffic forecasting project:
+AdaBoost, Gradient Boosting (GB), Histogram Gradient Boosting (HistGB), Analysis C,
+and the Streamlit forecast interface. The final evaluation uses main commit
+\texttt{461d149}, including Pragun's compact Random Forest fix. Existing model
+parameters were frozen before this rerun; no hyperparameter search or subsequent
+test-based tuning was performed.
+
+The interrupted execution saved twelve models. The remaining XGBoost and LightGBM
+fits were completed on 26 November after verifying model-file hashes, estimator
+parameters, parameter-file hashes and matching run provenance. Completed frozen
+scores were preserved; all fourteen models share the same data and feature setup.
+
+The shared Madrid v2 cache provides hourly traffic readings. A 60-minute forecast
+therefore predicts one observed step ahead, rather than interpolating sub-hourly
+targets. We use 60 sensors, 32 input features, seed 42 and 200,000 sampled training
+rows. The chronological validation and test sets contain 106,160 and 105,765 usable
+rows respectively. Split boundaries exclude labels that cross into the next period.
+Weather, traffic lags, rolling statistics, calendar information, neighbouring
+traffic and sensor/road attributes use the shared feature pipeline; learned sensor
+and neighbour statistics use the training period.
+
+The frozen rerun includes all 14 registered models, including baselines, tree
+models, PCA pipelines and the team's boosting models. This supersedes my earlier
+eight-model contributor comparison for final team-wide ranking. All model families
+use the same splits and feature columns. This is a repeat evaluation on the existing
+historical holdout, not a newly collected or independent test set. Raw source files
+were unavailable locally, so the cache's raw preprocessing provenance was not
+independently reconstructed.
+
+\section{AdaBoost, Gradient Boosting and HistGB}
+\subsection{Model implementations}
+\textbf{AdaBoost.} The registry constructs scikit-learn's
+\texttt{AdaBoostRegressor} with decision trees of maximum depth 10. AdaBoost.R2
+changes the sampling weights so that later trees focus more on examples with large
+normalised errors. The selected configuration uses squared normalised loss, a
+learning rate of 0.05 and 200 estimators. Final predictions combine the trees by a
+weighted median, rather than the additive residual corrections used by GB.
+
+\textbf{Gradient Boosting.} The implementation uses
+\texttt{GradientBoostingRegressor}. With its default squared-error objective,
+each stage fits a regression tree to the remaining residuals and updates
+\[
+ F_m(x)=F_{m-1}(x)+\eta h_m(x).
+\]
+The frozen configuration has 300 estimators, learning rate 0.1, maximum depth 5,
+minimum leaf size 10 and subsample fraction 1.0. This gives sequential error
+correction while limiting the complexity of each tree.
+
+\textbf{Histogram Gradient Boosting.} The implementation uses
+\texttt{HistGradientBoostingRegressor}, which bins continuous feature values and
+uses gradient and Hessian statistics to evaluate splits. Its frozen configuration
+uses 600 iterations, learning rate 0.03, at most 63 leaves per tree, minimum leaf
+size 20 and zero L2 regularisation. Early stopping is disabled for final fitting,
+so the previously selected iteration count stays fixed.
+
+\subsection{Earlier validation selection}
+Before the final freeze, each of my three model families evaluated ten sampled
+configurations using 30,000 training rows and the chronological validation period.
+Stage selection used validation MAE from staged predictions for all three
+families. Those
+earlier selections are reported for provenance and were not repeated for this run.
+
+\begin{table}[H]\centering
+\caption{Earlier Madrid v2 validation selection on the 30,000-row tuning sample.
+These are selection scores, not the final 200,000-row fit scores.}
+\begin{tabular}{lrr}\toprule
+Model & Selected rounds & Validation MAE (veh/h)\\\midrule
+AdaBoost & 200 & 44.346\\
+Gradient Boosting & 300 & 43.588\\
+HistGB & 600 & 40.618\\\bottomrule
+\end{tabular}\end{table}
+All winners reached their searched round limit. This describes the bounded search;
+it does not establish that increasing the round limit would improve generalisation.
+The model freeze prevents extending that search after inspecting final test scores.
+
+\subsection{Final frozen results}
+MAE is the primary comparison metric because it expresses average error directly
+in vehicles per hour. RMSE gives more weight to occasional large errors; $R^2$
+describes variance explained. WAPE is computed as
+$\sum_i |y_i-\hat y_i|/\sum_i |y_i|$, avoiding per-row division by near-zero flow.
+
+\begin{table}[H]\centering
+\caption{Final test performance of my three frozen boosting models.}
+\small\begin{tabular}{lrrrr}\toprule
+Model & MAE & RMSE & $R^2$ & WAPE (\%)\\\midrule
+AdaBoost & 51.341 & 88.283 & 0.9754 & 8.40\\
+Gradient Boosting & 45.269 & 78.263 & 0.9807 & 7.41\\
+HistGB & 43.035 & 75.758 & 0.9819 & 7.04\\
+\bottomrule\end{tabular}\end{table}
+HistGB is the most accurate of my three models, with test MAE 43.035 veh/h, 33.9\% below Ridge. The complete team comparison below also includes the newly frozen Random Forest, XGBoost and LightGBM models; this subset alone does not determine the team winner.
+
+\section{Analysis C: Accuracy and Computational Efficiency}
+\subsection{Measurement protocol}
+Measurements use an Intel Core i5-1035G1 CPU (4 cores, 8 logical processors),
+Windows 11 and Python 3.13.9. Package versions and hardware details are recorded
+with the artifacts. CPU frequency and background activity are not controlled.
+All 14 frozen models are compared on test MAE, training time, warm single-row
+prediction latency, 1,000-row prediction time and uncompressed serialized model
+size. Each fit and latency audit uses a two-thread budget. Full-size costs use
+one controlled fit per model, not an average across independent fits; the timing
+audit below identifies any replacement observation. Warm single-row and batch
+prediction measurements use 30 repetitions and
+report medians; the recorded p95 is descriptive for this small sample.
+Fit times exclude the shared data and feature build but include preprocessing
+inside estimator pipelines. Warm prediction timings include DataFrame slicing
+and estimator validation.
+The initial AdaBoost fit spanned a documented Windows idle-sleep and clock-correction event; its raw elapsed time of 3141.07 s is preserved in the evidence. A guarded repeat used identical frozen rows, parameters, seed, environment and thread budget, reproduced the frozen validation score, and supplied the reported fit cost of 1665.92 s. Only timing-derived summaries and plots were corrected; test scores and saved serving models were not replaced. The JSON timing audit records CPU/wall clocks and the system events.
+
+The four cost--error plots use separate Pareto fronts. A model is dominated when
+another model is no worse on both axes and strictly better on at least one. A model
+can be efficient for storage while being inefficient for latency; there is no
+single cost-independent ranking.
+
+\begin{table}[H]\centering
+\caption{Final team benchmark and measured efficiency. Latencies are warm medians; MiB denotes serialized file size. Training is one observed fit.}
+\small\begin{tabular}{lrrrrr}\toprule
+Model & MAE & Fit (s) & Row (ms) & 1,000 (ms) & MiB\\\midrule
+XGBoost & 39.955 & 188.73 & 12.984 & 104.272 & 29.776\\
+LightGBM & 40.197 & 106.75 & 4.155 & 518.199 & 15.542\\
+Random Forest & 41.894 & 284.82 & 106.027 & 142.903 & 279.361\\
+HistGB & 43.035 & 30.45 & 25.843 & 128.448 & 4.157\\
+Gradient Boosting & 45.269 & 1554.23 & 2.699 & 10.705 & 1.162\\
+PCA + Random Forest & 48.638 & 1341.88 & 49.281 & 67.561 & 128.904\\
+AdaBoost & 51.341 & 1665.92 & 49.842 & 113.956 & 24.044\\
+Decision Tree & 53.292 & 7.34 & 6.283 & 6.408 & 0.422\\
+Ridge & 65.107 & 1.12 & 6.027 & 5.837 & 0.002\\
+Seasonal naive (week) & 75.366 & $<0.01$ & 0.348 & 0.149 & $<0.001$\\
+PCA + Ridge & 76.827 & 0.43 & 8.219 & 9.229 & 0.006\\
+Historical average & 105.338 & 0.04 & 7.219 & 8.231 & 0.041\\
+Persistence & 109.947 & $<0.01$ & 0.404 & 0.181 & $<0.001$\\
+Seasonal naive (day) & 117.227 & $<0.01$ & 0.364 & 0.148 & $<0.001$\\
+\bottomrule\end{tabular}\end{table}
+Classic GB trades higher test MAE (45.269 veh/h) for a small 1.162 MiB file and 2.699 ms median single-row latency. HistGB reduces MAE to 43.035 veh/h and its observed fit took 30.45 s, compared with 1554.23 s for classic GB, but its median single-row prediction takes 25.843 ms. Faster training therefore does not imply faster single-query serving in this measured configuration.
+\evidencefigure{assets/analysis_c_cost_vs_error.png}{0.82}{Frozen test MAE versus
+training time, single-row latency, batch prediction time and serialized size.
+Dashed lines mark the separate Pareto fronts.}
+
+\subsection{Training-size scaling}
+Scaling uses nested seed-42 samples of 12,500, 25,000, 50,000, 100,000 and 200,000
+training rows, with frozen parameters and a fixed validation set. The eight
+scaling families are Ridge, Decision Tree, Random Forest, AdaBoost, GB, HistGB,
+XGBoost and LightGBM. The largest point reuses the frozen full-size training time
+and validation score; smaller samples receive fresh fits. These runs evaluate
+validation labels only and do not retune parameters.
+\evidencefigure{assets/analysis_c_scaling.png}{1.0}{Observed training time and
+validation MAE across nested training samples. Each size has one fit observation.}
+For Gradient Boosting, validation MAE changes from 45.392 at 12,500 rows to 40.568 veh/h at 200,000 rows; observed fit time changes from 112.20 to 1554.23 seconds. For HistGB, validation MAE changes from 44.368 at 12,500 rows to 38.760 veh/h at 200,000 rows; observed fit time changes from 17.05 to 30.45 seconds. These are fixed-parameter row-count comparisons, with one observed fit per point. They do not establish a statistical scaling law or justify further tuning after the freeze.
+
+\subsection{Deployment choice}
+I would deploy LightGBM for interactive one-hour forecasts. Its test MAE is 40.197 veh/h, within 5\% of the lowest observed error (XGBoost: 39.955 veh/h), and its median single-row latency is 4.155 ms, the fastest among models meeting that tolerance. Its serialized size is 15.542 MiB and its observed fit time is 106.75 s. For batch-heavy serving I would prefer XGBoost (104.27 ms per 1,000 rows versus 518.20 ms for LightGBM); end-to-end latency, peak RAM and concurrency still require deployment testing.
+
+\subsection{Interpretation limits}
+Timing depends on the measured Windows machine, installed libraries and background
+activity. Single-fit scaling points do not establish a general scaling law or
+statistical significance. Latency excludes feature construction, network overhead,
+cold loading and concurrent requests. Batch throughput is not single-request
+latency, and serialized size is not peak RAM usage. These measurements support
+an engineering choice for this workload; they do not establish a production SLA.
+
+The 100,000-row Ridge scaling fit emitted a SciPy ill-conditioning warning
+($\mathrm{rcond}=3.15021\times10^{-8}$). Its finite validation result is retained
+under the frozen baseline parameters; coefficient stability was not assessed.
+
+\section{Streamlit Forecast Interface}
+\subsection{Workflow and displayed information}
+The application starts with
+\texttt{python -m streamlit run app/streamlit\_app.py}.
+Users select a saved model, sensor, target date and hourly target time. The interface
+shows the last-observed origin, the 60-minute-ahead target, predicted flow, observed
+flow and absolute error, followed by the recent observed traffic history.
+A target-day chart compares selected models against observations and reports daily
+MAE/RMSE. Users can export the displayed day's predictions as CSV. Baselines are
+available through an explicit checkbox.
+
+The sensor map uses recorded coordinates and training-period mean traffic flow;
+the benchmark tab displays results matching the saved run. The application verifies
+dataset, pipeline and model provenance against the saved manifest. Missing inputs
+or invalid forecast times produce explanatory messages. Missing intervals remain
+gaps and are not replaced with zero traffic.
+
+This interface is a historical replay of held-out observations. Each plotted point
+is a separate rolling one-hour-ahead forecast made with information at its own
+origin; the whole day's chart is not a forecast issued at midnight.
+
+\subsection{Final verification and screenshots}
+Streamlit AppTest selected all 14 models, including the baselines. Every selected model loaded without app errors or exceptions, displayed its forecast and day MAE, and exposed the CSV export control. Displayed point predictions matched direct inference after rounding, and model files matched their saved SHA-256 hashes. The actual Streamlit server was opened in a browser for fresh screenshots. The browser CSV download interaction was not exercised.
+\evidencefigure{assets/ui_forecast.jpg}{0.65}{Fresh Streamlit forecast view using
+the final frozen Madrid models.}
+\evidencefigure{assets/ui_comparison.jpg}{0.65}{Target-day model comparison in the
+final Streamlit application.}
+\evidencefigure{assets/ui_benchmark.jpg}{0.65}{Benchmark tab for the saved final run.}
+
+\section{Reproducibility}
+The evidence directory is
+\texttt{results/bhavesh/madrid\_v2\_h60\_final}.
+It contains the frozen benchmark, parameter hashes, efficiency measurements,
+scaling observations, plots and serving verification. The benchmark and Analysis C
+commands omit model filters, retaining the complete default comparison. Model
+binaries, videos and large execution logs are excluded from the contribution.
+The existing regression suite passed all 46 tests; pip check found no broken dependencies. The tests emitted Matplotlib/Pyparsing deprecation warnings. The per-model serving checks and artifact provenance audit are recorded alongside the frozen results. Parameters remain unchanged from the freeze manifest.

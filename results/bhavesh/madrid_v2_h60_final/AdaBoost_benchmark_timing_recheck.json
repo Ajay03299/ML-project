@@ -1,0 +1,66 @@
+{
+  "model": "AdaBoost",
+  "run_id": "9adb1c2116ffbf69ac1e3fbc35f1e454b4d7d2d0df8ad5eff001396ccc98ff51",
+  "n_train": 200000,
+  "threads": 2,
+  "original_observation": {
+    "model": "AdaBoost",
+    "tag": "all",
+    "owner": "Bhavesh",
+    "horizon_min": 60,
+    "n_train": 200000,
+    "n_features": 32,
+    "train_time_s": 3141.0739724999294,
+    "val_MAE": 44.16937300431945,
+    "val_RMSE": 70.58641826172405,
+    "val_R2": 0.9838147006775032,
+    "val_WAPE": 0.0732607854474054,
+    "test_MAE": 51.34114412919077,
+    "test_RMSE": 88.28304273176613,
+    "test_R2": 0.9754390995597776,
+    "test_WAPE": 0.0840306548115122,
+    "predict_ms_per_1000": 97.91413227541146,
+    "model_size_kb": 24620.609375,
+    "source": "madrid",
+    "dataset_id": "c38b4434486605d1dd4f15e54952e10fbd042322cd8dba758363f6cb6273da8c",
+    "run_id": "9adb1c2116ffbf69ac1e3fbc35f1e454b4d7d2d0df8ad5eff001396ccc98ff51",
+    "train_time_source": null
+  },
+  "repeat_wall_s": 1665.9193577000406,
+  "repeat_process_cpu_s": 1560.734375,
+  "repeat_val_MAE": 44.16937300431945,
+  "started_at_utc": "2026-11-26T18:24:39.140457+00:00",
+  "finished_at_utc": "2026-11-26T18:52:25.059851+00:00",
+  "same_validation_score": true,
+  "test_used": false,
+  "saved_model_replaced": false,
+  "parameter_file_sha256": "348fd70fc98952db73d783b4160cf4b658eebd607bfe44490078ceab5292dfa2",
+  "reason": "Original fit spanned Windows sleep and hardware-clock corrections",
+  "system_events": [
+    {
+      "TimeCreated": "2026-11-25T23:05:38.8256276+05:30",
+      "ProviderName": "Microsoft-Windows-Power-Troubleshooter",
+      "Id": 1,
+      "Message": "The system has returned from a low power state.\r\n\r\nSleep Time: ‎2026‎-‎11‎-‎25T17:19:31.503561400Z\r\nWake Time: ‎2026‎-‎11‎-‎25T17:35:36.823373200Z\r\n\r\nWake Source: Power Button"
+    },
+    {
+      "TimeCreated": "2026-11-25T23:05:36.5005824+05:30",
+      "ProviderName": "Microsoft-Windows-Kernel-General",
+      "Id": 1,
+      "Message": "The system time has changed to ‎2026‎-‎11‎-‎25T17:35:36.500000000Z from ‎2026‎-‎11‎-‎25T17:19:34.247055200Z.\r\nTime Delta: 962252 ms\r\n\r\nChange Reason: System time synchronized with the hardware clock.\r\nProcess: '' (PID 4).\r\n\r\nRTC time: ‎2026‎-‎11‎-‎25T23:05:36.500000000Z\r\nCurrent time zone bias: -330\r\nRTC time is in UTC: false\r\nSystem time was based on RTC time: false"
+    },
+    {
+      "TimeCreated": "2026-11-25T22:49:34.2472930+05:30",
+      "ProviderName": "Microsoft-Windows-Kernel-Power",
+      "Id": 107,
+      "Message": "The system has resumed from sleep."
+    },
+    {
+      "TimeCreated": "2026-11-25T22:49:33.3572779+05:30",
+      "ProviderName": "Microsoft-Windows-Kernel-Power",
+      "Id": 42,
+      "Message": "The system is entering sleep.\r\n\r\nSleep Reason: System Idle"
+    }
+  ],
+  "automatic_sleep_inhibition": "current timed process; previous state restored"
+}

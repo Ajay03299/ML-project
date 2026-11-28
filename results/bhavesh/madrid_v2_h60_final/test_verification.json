@@ -1,0 +1,10 @@
+{
+  "pytest_command": "python -m pytest -q",
+  "pytest_exit_code": 0,
+  "tests_passed": 46,
+  "warnings": 14,
+  "warning_category": "Matplotlib/Pyparsing deprecations",
+  "pip_check": "No broken requirements found",
+  "source_commit": "461d149f79fbbff34ee78bdf2397b93b2467b44e",
+  "measurement_overlap": "Tests ran during the interrupted AdaBoost observation; its reported timing is replaced by a separate guarded repeat."
+}

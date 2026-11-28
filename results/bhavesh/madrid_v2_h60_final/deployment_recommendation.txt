@@ -1,0 +1,4 @@
+I would deploy LightGBM for interactive one-hour forecasts.
+Its test MAE is 40.197 veh/h, within 5% of the lowest observed error (XGBoost: 39.955 veh/h), and its median single-row latency is 4.155 ms, the fastest among models meeting that tolerance.
+Its serialized size is 15.542 MiB and its observed fit time is 106.75 s.
+For batch-heavy serving I would prefer XGBoost (104.27 ms per 1,000 rows versus 518.20 ms for LightGBM); end-to-end latency, peak RAM and concurrency still require deployment testing.

@@ -1,0 +1,12 @@
+# Keep the final evidence folder small and reviewable.
+*.log
+*.webm
+*.mp4
+*.joblib
+*.pkl
+*progress.csv
+report/*.aux
+report/*.log
+report/*.out
+report/*.pdf
+!report/Bhavesh_Final_Report.pdf
