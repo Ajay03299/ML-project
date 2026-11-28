@@ -115,7 +115,7 @@ python -m experiments.ajay_sensor_holdout --max-train-rows 100000   # sensor hol
 
 | Member | Models | Analysis | Also |
 |---|---|---|---|
-| Ajay | Baselines, Ridge, Decision Tree | Sensor holdout | Dataset, data checks, EDA, features, split, report |
-| Pragun | Random Forest, PCA | A: feature ablation | Web showcase |
-| Bhavesh | AdaBoost, Gradient Boosting, HistGradientBoosting | C: efficiency | Streamlit UI |
-| Anirudh | XGBoost, LightGBM | E: error analysis | Final benchmark |
+| Ajay | Baselines, Ridge, Decision Tree | Sensor holdout | Choosing dataset, data checks, features, report |
+| Pragun | Random Forest, PCA | A: feature ablation | Web showcase, report |
+| Bhavesh | AdaBoost, Gradient Boosting, HistGradientBoosting | C: efficiency | Streamlit UI, report |
+| Anirudh | XGBoost, LightGBM | E: error analysis | Final benchmark results, report |
