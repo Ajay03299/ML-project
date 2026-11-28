@@ -1,0 +1,5 @@
+# Preserve the bytes behind the published artifact checksums across checkouts.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary

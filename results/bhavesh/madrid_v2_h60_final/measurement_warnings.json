@@ -1,0 +1,10 @@
+{
+  "model": "Ridge",
+  "phase": "scaling",
+  "n_train": 100000,
+  "category": "scipy.linalg.LinAlgWarning",
+  "message": "Ill-conditioned matrix (rcond=3.15021e-08): result may not be accurate.",
+  "finite_validation_score": true,
+  "parameters_changed": false,
+  "interpretation": "Retained the observed finite score under the frozen baseline configuration; coefficient stability was not assessed."
+}

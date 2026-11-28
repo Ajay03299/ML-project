@@ -1,0 +1,26 @@
+[
+  {
+    "TimeCreated": "2026-11-25T23:05:38.8256276+05:30",
+    "ProviderName": "Microsoft-Windows-Power-Troubleshooter",
+    "Id": 1,
+    "Message": "The system has returned from a low power state.\r\n\r\nSleep Time: ‎2026‎-‎11‎-‎25T17:19:31.503561400Z\r\nWake Time: ‎2026‎-‎11‎-‎25T17:35:36.823373200Z\r\n\r\nWake Source: Power Button"
+  },
+  {
+    "TimeCreated": "2026-11-25T23:05:36.5005824+05:30",
+    "ProviderName": "Microsoft-Windows-Kernel-General",
+    "Id": 1,
+    "Message": "The system time has changed to ‎2026‎-‎11‎-‎25T17:35:36.500000000Z from ‎2026‎-‎11‎-‎25T17:19:34.247055200Z.\r\nTime Delta: 962252 ms\r\n\r\nChange Reason: System time synchronized with the hardware clock.\r\nProcess: '' (PID 4).\r\n\r\nRTC time: ‎2026‎-‎11‎-‎25T23:05:36.500000000Z\r\nCurrent time zone bias: -330\r\nRTC time is in UTC: false\r\nSystem time was based on RTC time: false"
+  },
+  {
+    "TimeCreated": "2026-11-25T22:49:34.2472930+05:30",
+    "ProviderName": "Microsoft-Windows-Kernel-Power",
+    "Id": 107,
+    "Message": "The system has resumed from sleep."
+  },
+  {
+    "TimeCreated": "2026-11-25T22:49:33.3572779+05:30",
+    "ProviderName": "Microsoft-Windows-Kernel-Power",
+    "Id": 42,
+    "Message": "The system is entering sleep.\r\n\r\nSleep Reason: System Idle"
+  }
+]

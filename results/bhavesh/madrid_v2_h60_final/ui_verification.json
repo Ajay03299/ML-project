@@ -1,0 +1,151 @@
+{
+  "run_id": "9adb1c2116ffbf69ac1e3fbc35f1e454b4d7d2d0df8ad5eff001396ccc98ff51",
+  "source": "madrid",
+  "verified_at_utc": "2026-11-28T19:25:16.147206+00:00",
+  "method": "Streamlit AppTest: select each model, verify forecast against direct inference",
+  "registered_models": [
+    "Persistence",
+    "SeasonalNaive_day",
+    "SeasonalNaive_week",
+    "HistoricalAverage",
+    "Ridge",
+    "DecisionTree",
+    "RandomForest",
+    "PCA_Ridge",
+    "PCA_RandomForest",
+    "AdaBoost",
+    "GradientBoosting",
+    "HistGradientBoosting",
+    "XGBoost",
+    "LightGBM"
+  ],
+  "cases": [
+    {
+      "model": "Persistence",
+      "sensor": 3397,
+      "target": "2023-10-30 08:00:00",
+      "direct_prediction": 319.5,
+      "displayed_prediction": "319.5",
+      "sha256": "913c816512c9735b80c0dafec011065040a99cc039ceb586e2c58201ad613bad",
+      "errors": []
+    },
+    {
+      "model": "SeasonalNaive_day",
+      "sensor": 3397,
+      "target": "2023-10-30 08:00:00",
+      "direct_prediction": 143.25,
+      "displayed_prediction": "143.2",
+      "sha256": "2818ef3e51f9cce6a2368daf800e6a342733d64a8ad585b829dd50e09f9f5e21",
+      "errors": []
+    },
+    {
+      "model": "SeasonalNaive_week",
+      "sensor": 3397,
+      "target": "2023-10-30 08:00:00",
+      "direct_prediction": 449.0,
+      "displayed_prediction": "449.0",
+      "sha256": "b032a015212f15ee9ec982fc06c6d3431d6ec6565c90cc8733137c57261b8356",
+      "errors": []
+    },
+    {
+      "model": "HistoricalAverage",
+      "sensor": 3397,
+      "target": "2023-10-30 08:00:00",
+      "direct_prediction": 445.242431640625,
+      "displayed_prediction": "445.2",
+      "sha256": "f4bd0ffc638f52623ef1ea0d3faaf9af2f21a8f13425d649b972739cfb56cae3",
+      "errors": []
+    },
+    {
+      "model": "Ridge",
+      "sensor": 3397,
+      "target": "2023-10-30 08:00:00",
+      "direct_prediction": 435.064697265625,
+      "displayed_prediction": "435.1",
+      "sha256": "b3e5416cc511fb730048d46f33a30347ce76048243e79d02427582582c46644c",
+      "errors": []
+    },
+    {
+      "model": "DecisionTree",
+      "sensor": 3397,
+      "target": "2023-10-30 08:00:00",
+      "direct_prediction": 477.65677966101697,
+      "displayed_prediction": "477.7",
+      "sha256": "0b505b8880892b4720b68ea6070013908fe4bf0b9c6f6f27ed50f6908ff405dc",
+      "errors": []
+    },
+    {
+      "model": "RandomForest",
+      "sensor": 3397,
+      "target": "2023-10-30 08:00:00",
+      "direct_prediction": 474.0201948061494,
+      "displayed_prediction": "474.0",
+      "sha256": "aff294490d75d7eae3b3b27fb670f6905f38303f6002a9182262c684981bd83b",
+      "errors": []
+    },
+    {
+      "model": "PCA_Ridge",
+      "sensor": 3397,
+      "target": "2023-10-30 08:00:00",
+      "direct_prediction": 407.6524353027344,
+      "displayed_prediction": "407.7",
+      "sha256": "f05abfa802fd7bf2a0f77e2551afab5913e22eb3676148979583a853bddbd6a0",
+      "errors": []
+    },
+    {
+      "model": "PCA_RandomForest",
+      "sensor": 3397,
+      "target": "2023-10-30 08:00:00",
+      "direct_prediction": 437.0044695378544,
+      "displayed_prediction": "437.0",
+      "sha256": "44f44c4b06c0a27ebc7a6c0133889851ecd32c1ad2fa026174e8bc8dd9fe6984",
+      "errors": []
+    },
+    {
+      "model": "AdaBoost",
+      "sensor": 3397,
+      "target": "2023-10-30 08:00:00",
+      "direct_prediction": 451.985284411718,
+      "displayed_prediction": "452.0",
+      "sha256": "ce1153f5eb58e27e53c412b5b700871908e83a6363f5a9f6c62231d85ce129ec",
+      "errors": []
+    },
+    {
+      "model": "GradientBoosting",
+      "sensor": 3397,
+      "target": "2023-10-30 08:00:00",
+      "direct_prediction": 484.3540643909582,
+      "displayed_prediction": "484.4",
+      "sha256": "e161675d9d2cc6ec7ef84d11956409e3ef62e2809ac124fb4e2c2b7859f95b53",
+      "errors": []
+    },
+    {
+      "model": "HistGradientBoosting",
+      "sensor": 3397,
+      "target": "2023-10-30 08:00:00",
+      "direct_prediction": 478.72784600726806,
+      "displayed_prediction": "478.7",
+      "sha256": "6481022da367ea50c02f2f92e2dc432ae75d6d5e36c81c29a8f92120e07e5c5d",
+      "errors": []
+    },
+    {
+      "model": "XGBoost",
+      "sensor": 3397,
+      "target": "2023-10-30 08:00:00",
+      "direct_prediction": 503.7930603027344,
+      "displayed_prediction": "503.8",
+      "sha256": "be119cba6bc75d76791721cc9df15107abea0376d2a886c5038b4691cdf84811",
+      "errors": []
+    },
+    {
+      "model": "LightGBM",
+      "sensor": 3397,
+      "target": "2023-10-30 08:00:00",
+      "direct_prediction": 514.4260023807464,
+      "displayed_prediction": "514.4",
+      "sha256": "0bc8f1a8d1c0ab945def225980b510dad55ddf2cc25501311e19917028578cc7",
+      "errors": []
+    }
+  ],
+  "browser_download_exercised": false
+}
