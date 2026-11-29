@@ -70,8 +70,15 @@ python -m streamlit run app/streamlit_app.py      # opens http://localhost:8501
 ```
 
 Pick a model, sensor, date and time to see the one-hour forecast next to the last 24 hours of traffic. The app also
-compares models on a day, shows a sensor map and the leaderboard, and exports forecasts as CSV. A static showcase of
-the results is in `web_gui/index.html` (open it in a browser).
+compares models on a day, shows a sensor map and the leaderboard, and exports forecasts as CSV.
+
+**Web app** (same trained models, with a what-if simulator and batch CSV predictions):
+
+```bash
+python -m uvicorn web_gui.api:app --port 8080     # then open http://127.0.0.1:8080
+```
+
+Opened directly (`web_gui/index.html`) without the server, the page still shows the results and figures.
 
 ## Reproduce the experiments
 
