@@ -1,7 +1,7 @@
 # Traffic Flow Forecasting in Madrid
 
-ML course project, PID 4: Traffic Prediction, **Team:** Ajay, Pragun, Bhavesh, Anirudh,
-**Repo:** https://github.com/Ajay03299/ML-project (submitted version: tag `v1.0-submission`), **Report:** [`report/Traffic_Flow_Forecasting_Report.pdf`](report/Traffic_Flow_Forecasting_Report.pdf)
+ML course project, PID 4: Traffic Prediction · **Team BP:** Ajay, Pragun, Bhavesh, Anirudh
+**Repo:** https://github.com/Ajay03299/ML-project · **Report:** [`report/PID4_BP.pdf`](report/PID4_BP.pdf)
 
 We predict the traffic flow of a Madrid road sensor **one hour ahead**, using only data available at the time of the
 forecast. Every model uses the same features, the same time-ordered train/validation/test split and the same metrics,
